@@ -36,16 +36,64 @@ A responsive Task Management Application built with Laravel REST API and React.
 
 ## Backend Installation
 
+### 1. Navigate to Backend Directory
+
 ```bash
 cd backend
+```
+
+### 2. Install Dependencies
+
+```bash
 composer install
 ```
 
-Create your `.env` file and configure your database.
+### 3. Configure Environment
+
+Copy the example environment file:
+
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 4. Configure Database
+
+Open the `.env` file and update your database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the `task_management` database in MySQL before running migrations.
+
+### 5. Generate Application Key
 
 ```bash
 php artisan key:generate
-php artisan migrate
+```
+
+### 6. Run Database Migrations and Seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 7. Start Laravel Development Server
+
+```bash
 php artisan serve
 ```
 
