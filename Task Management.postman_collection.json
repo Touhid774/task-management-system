@@ -3,20 +3,21 @@
     "_postman_id": "7865c2a9-3cbc-4a6a-9b1e-d66b53dd0e4a",
     "name": "Task Management",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60850901"
+    "_exporter_id": "60850901",
+    "description": "Task Management API collection. Set the token collection variable after login. The Create request automatically stores the created task ID in task_id for Update and Delete."
   },
   "item": [
     {
       "name": "Register",
       "request": {
         "auth": {
-          "type": "No Auth"
+          "type": "noauth"
         },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"name\":\"Sajid\",\r\n    \"email\":\"sajid@gmail.com\",\r\n    \"password\":\"\",\r\n    \"password_confirmation\":\"\"\r\n}",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"YOUR_PASSWORD\",\n  \"password_confirmation\": \"YOUR_PASSWORD\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -35,13 +36,13 @@
       "name": "Login",
       "request": {
         "auth": {
-          "type": "No Auth"
+          "type": "noauth"
         },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"email\":\"test@example.com\",\r\n    \"password\":\"\"\r\n}",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"YOUR_PASSWORD\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -62,9 +63,6 @@
         "disableBodyPruning": true
       },
       "request": {
-        "auth": {
-          "type": "bearer"
-        },
         "method": "GET",
         "header": [],
         "body": {
@@ -87,9 +85,6 @@
     {
       "name": "Get Tasks",
       "request": {
-        "auth": {
-          "type": "bearer"
-        },
         "method": "GET",
         "header": [],
         "url": {
@@ -103,9 +98,6 @@
     {
       "name": "Create",
       "request": {
-        "auth": {
-          "type": "bearer"
-        },
         "method": "POST",
         "header": [],
         "body": {
@@ -123,14 +115,27 @@
           "path": ["tasks"]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const response = pm.response.json();",
+              "  if (response.data && response.data.id) {",
+              "    pm.collectionVariables.set(\"task_id\", String(response.data.id));",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "update",
       "request": {
-        "auth": {
-          "type": "bearer"
-        },
         "method": "PUT",
         "header": [],
         "body": {
@@ -143,9 +148,9 @@
           }
         },
         "url": {
-          "raw": "{{base_url}}/tasks/21",
+          "raw": "{{base_url}}/tasks/{{task_id}}",
           "host": ["{{base_url}}"],
-          "path": ["tasks", "21"]
+          "path": ["tasks", "{{task_id}}"]
         }
       },
       "response": []
@@ -153,18 +158,42 @@
     {
       "name": "Delete",
       "request": {
-        "auth": {
-          "type": "bearer"
-        },
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "{{base_url}}/tasks/21",
+          "raw": "{{base_url}}/tasks/{{task_id}}",
           "host": ["{{base_url}}"],
-          "path": ["tasks", "21"]
+          "path": ["tasks", "{{task_id}}"]
         }
       },
       "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "task_id",
+      "value": "",
+      "type": "string"
     }
   ]
 }
