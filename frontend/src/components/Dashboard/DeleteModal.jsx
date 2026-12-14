@@ -10,14 +10,14 @@ const DeleteModal = ({ setDeleting, deleting, handleDelete }) => {
         <button
           type="button"
           onClick={() => setDeleting(null)}
-          className="h-11 rounded-lg border border-slate-400 px-5 font-medium text-slate-800 hover:bg-slate-100"
+          className="h-11 cursor-pointer rounded-lg border border-slate-400 px-5 font-medium text-slate-800 hover:bg-slate-100"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={() => handleDelete(deleting.id)}
-          className="h-11 rounded-lg bg-red-700 px-5 font-semibold text-white hover:bg-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+          className="h-11 cursor-pointer rounded-lg bg-red-700 px-5 font-semibold text-white hover:bg-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
         >
           Delete
         </button>

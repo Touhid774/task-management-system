@@ -138,13 +138,13 @@ const TaskForm = ({ initial, categories, onSave, onCancel }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="h-11 rounded-lg border border-slate-400 px-5 font-medium text-slate-800 hover:bg-slate-100"
+          className="h-11 rounded-lg cursor-pointer border border-slate-400 px-5 font-medium text-slate-800 hover:bg-slate-100"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="h-11 w-full rounded-lg bg-indigo-700 px-5 font-semibold text-white hover:bg-indigo-800 focus:outline-none sm:w-auto focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
+          className="h-11 w-full cursor-pointer rounded-lg bg-indigo-700 px-5 font-semibold text-white hover:bg-indigo-800 focus:outline-none sm:w-auto focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
         >
           Save task
         </button>

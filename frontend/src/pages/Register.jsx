@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { toast } from "react-toastify";
 
 const inputClass = (hasError) =>
   `h-12 w-full rounded-lg border bg-white px-3.5 text-[15px] text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
@@ -9,7 +10,6 @@ const inputClass = (hasError) =>
       : "border-slate-400 focus:border-indigo-600 focus:ring-indigo-600/40"
   }`;
 
-// Reusable input component
 function Field({
   id,
   name,
@@ -68,7 +68,6 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Update form fields
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -77,7 +76,6 @@ export default function RegisterPage() {
       [name]: value,
     }));
 
-    // Clear previous field error while typing
     setErrors((prev) => ({
       ...prev,
       [name]: "",
@@ -85,7 +83,6 @@ export default function RegisterPage() {
     }));
   };
 
-  // Client-side validation
   const validate = () => {
     const next = {};
 
@@ -112,7 +109,6 @@ export default function RegisterPage() {
     return next;
   };
 
-  // Submit registration form
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -128,14 +124,16 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      await register(
+      const response = await register(
         form.name.trim(),
         form.email.trim(),
         form.password,
         form.password_confirmation,
       );
 
-      // Automatically login after registration
+      if (response?.success) {
+        toast.success(response?.message);
+      }
       await login(form.email.trim(), form.password);
 
       navigate("/");
@@ -145,6 +143,7 @@ export default function RegisterPage() {
       if (backendErrors) {
         setErrors(backendErrors);
       } else {
+        toast.error(error.response?.data?.message || "Registration failed.");
         setErrors({
           general:
             error.response?.data?.message ||
@@ -344,11 +343,10 @@ export default function RegisterPage() {
             </p>
           )}
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
-            className="h-12 rounded-lg bg-indigo-700 text-base font-semibold text-white transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
+            className="h-12 cursor-pointer rounded-lg bg-indigo-700 text-base font-semibold text-white transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
           >
             {loading ? "Creating Account..." : "Create account"}
           </button>

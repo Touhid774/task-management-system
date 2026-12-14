@@ -91,7 +91,7 @@ const TaskCard = ({ task, categories, onToggle, onEdit, onDelete }) => {
         <button
           type="button"
           onClick={() => onEdit(task)}
-          className="rounded-md px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
+          className="rounded-md cursor-pointer px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
           aria-label={`Edit "${task.title}"`}
         >
           Edit
@@ -99,7 +99,7 @@ const TaskCard = ({ task, categories, onToggle, onEdit, onDelete }) => {
         <button
           type="button"
           onClick={onDelete}
-          className="rounded-md px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+          className="rounded-md cursor-pointer px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
           aria-label={`Delete "${task.title}"`}
         >
           Delete

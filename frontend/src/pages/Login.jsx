@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
+import { data, Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -18,9 +19,16 @@ export default function LoginPage() {
     setError("");
 
     try {
-      await login(email, password);
+      const response = await login(email, password);
+
+      if (response?.success) {
+        toast.success(response?.message);
+      }
       navigate("/");
     } catch (error) {
+      toast.error(
+        error.response?.data?.message || error.message || "Login failed",
+      );
       setError(
         error.response?.data?.message || error.message || "Login failed",
       );
@@ -94,16 +102,6 @@ export default function LoginPage() {
               Sign in to manage your tasks.
             </p>
           </div>
-
-          {error && (
-            <p
-              role="alert"
-              className="rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-800"
-            >
-              {error}
-            </p>
-          )}
-
           <div className="flex flex-col gap-2">
             <label htmlFor="email" className="text-sm font-medium">
               Email

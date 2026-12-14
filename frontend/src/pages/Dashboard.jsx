@@ -13,6 +13,7 @@ import {
 import DeleteModal from "../components/Dashboard/DeleteModal";
 import { useAuth } from "../context/AuthContext";
 import { LogOut } from "lucide-react";
+import { toast } from "react-toastify";
 
 const STATUSES = [
   { value: "pending", label: "Pending" },
@@ -112,12 +113,18 @@ export default function Dashboard() {
       if (editing === "new") {
         const response = await createTask(taskData);
 
+        if (response?.message) {
+          toast.success(response?.message);
+        }
+
         const newTask = response?.data?.data ?? response.data;
 
         setTasks((prev) => [newTask, ...prev]);
       } else {
         const response = await updateTask(editing.id, taskData);
-
+        if (response?.message) {
+          toast.success(response?.message);
+        }
         const updatedTask = response.data.data ?? response.data;
 
         setTasks((prev) =>
@@ -127,6 +134,7 @@ export default function Dashboard() {
       setEditing(null);
     } catch (error) {
       console.log("Error in save task", error);
+      toast.error(error.response?.data?.message || "Failed to save task.");
       setError(error.response?.data?.message || "Failed to save task.");
     }
   };
@@ -135,13 +143,17 @@ export default function Dashboard() {
     try {
       const taskId = typeof id === "object" ? id.id : id;
 
-      await deleteTask(taskId);
+      const response = await deleteTask(taskId);
+      if (response?.success) {
+        toast.success(response?.message);
+      }
 
       setTasks((prev) => prev.filter((task) => task.id !== id));
 
       setDeleting(null);
     } catch (error) {
       console.log("Error in delete Task", error);
+      toast.error(error.response?.data?.message || "Failed to delete task");
       setError(error.response?.data?.message || "Failed to delete task");
     }
   };
@@ -157,11 +169,14 @@ export default function Dashboard() {
         status: status,
         due_date: task.due_date,
       });
-
+      if (response?.success) {
+        toast.success(response?.message);
+      }
       const updatedTask = response.data.data ?? response.data;
 
       setTasks((prev) => prev.map((t) => (t.id === task.id ? updatedTask : t)));
     } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to update status");
       console.error("Status Update Error:", error.response?.data || error);
       setError(error.response?.data?.message || "Failed to update status.");
     }
@@ -198,7 +213,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={logout}
-            className=" flex item-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-red-100"
+            className=" flex item-center cursor-pointer justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-red-100"
           >
             Log out <LogOut size={18} />
           </button>
@@ -223,7 +238,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => setEditing("new")}
-            className="h-11 rounded-lg bg-indigo-700 px-5 font-semibold text-white hover:bg-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
+            className="h-11 cursor-pointer rounded-lg bg-indigo-700 px-5 font-semibold text-white hover:bg-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
           >
             + New task
           </button>
@@ -292,7 +307,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={clearFilters}
-              className="col-span-2 h-11 rounded-lg px-4 text-sm font-medium text-indigo-700 hover:bg-indigo-50 lg:col-span-1"
+              className="col-span-2 cursor-pointer h-11 rounded-lg px-4 text-sm font-medium text-indigo-700 hover:bg-indigo-50 lg:col-span-1"
             >
               Clear filters
             </button>
