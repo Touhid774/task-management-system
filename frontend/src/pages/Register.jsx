@@ -233,7 +233,7 @@ export default function RegisterPage() {
             label="Full name"
             autoComplete="name"
             placeholder="Your full name"
-            error={errors.name?.[0] || errors.name}
+            error={errors.name}
           />
 
           <Field
@@ -245,14 +245,14 @@ export default function RegisterPage() {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
-            error={errors.email?.[0] || errors.email}
+            error={errors.email}
           />
 
           <Field
             id="password"
             name="password"
             label="Password"
-            error={errors.password?.[0] || errors.password}
+            error={errors.password}
           >
             <div className="relative">
               <input
@@ -290,9 +290,7 @@ export default function RegisterPage() {
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             placeholder="Re-enter your password"
-            error={
-              errors.password_confirmation?.[0] || errors.password_confirmation
-            }
+            error={errors.password_confirmation}
           />
 
           {/* Terms and Conditions */}

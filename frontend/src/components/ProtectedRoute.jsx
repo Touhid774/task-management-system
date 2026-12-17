@@ -4,8 +4,6 @@ import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children }) => {
   const { token } = useAuth();
-  console.log("Protected Route Token:", token);
-
   if (!token) {
     return <Navigate to={"/login"} replace />;
   }

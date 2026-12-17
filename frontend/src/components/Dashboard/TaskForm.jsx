@@ -1,27 +1,11 @@
 import { useState } from "react";
 
-const CATEGORIES = [
-  "Work",
-  "Personal",
-  "Urgent",
-  "Educational",
-  "Health",
-  "Others",
-];
-
 const STATUSES = [
   { value: "pending", label: "Pending" },
   { value: "in_progress", label: "In progress" },
   { value: "completed", label: "Completed" },
 ];
 
-// const EMPTY_FORM = {
-//   title: "",
-//   description: "",
-//   category_id: "",
-//   status: "pending",
-//   due_date: "",
-// };
 const inputClass =
   "h-11 w-full rounded-lg border border-slate-400 bg-white px-3 text-base text-slate-900 placeholder:text-slate-500 sm:text-[15px] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/40";
 const TaskForm = ({ initial, categories, onSave, onCancel }) => {

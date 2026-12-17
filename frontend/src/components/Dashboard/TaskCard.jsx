@@ -16,16 +16,8 @@ const STATUS_STYLES = {
 };
 const statusLabel = (value) => STATUSES.find((s) => s.value === value)?.label;
 
-const formatDate = (iso) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
 const TaskCard = ({ task, categories, onToggle, onEdit, onDelete }) => {
   const done = task.status === "completed";
-  const overdue = !done && task.due_date && task.due_date < todayISO();
   return (
     <li className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[auto_1fr_auto] sm:gap-x-4">
       <button

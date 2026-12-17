@@ -22,11 +22,6 @@ const STATUSES = [
 ];
 
 const toISODate = (d) => d.toISOString().slice(0, 10);
-const daysFromNow = (n) => {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return toISODate(d);
-};
 
 const EMPTY_FORM = {
   title: "",
